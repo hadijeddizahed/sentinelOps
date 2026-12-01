@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "source": "simulated-aws-config-and-otel-export",
+    "environment": "production",
+    "region": "us-east-1"
+  },
+  "nodes": [
+    {
+      "resource_id": "orders-db-aurora",
+      "resource_type": "AuroraPostgreSQL",
+      "service_domain": "rds",
+      "tier": "tier-0",
+      "owner_team": "data-platform"
+    },
+    {
+      "resource_id": "vpc-nat-gw-prod",
+      "resource_type": "NATGateway",
+      "service_domain": "vpc",
+      "tier": "tier-0",
+      "owner_team": "cloud-networking"
+    },
+    {
+      "resource_id": "orders-api",
+      "resource_type": "K8sDeployment",
+      "service_domain": "kubernetes",
+      "tier": "tier-1",
+      "owner_team": "orders-team"
+    },
+    {
+      "resource_id": "payment-ingress",
+      "resource_type": "K8sDeployment",
+      "service_domain": "kubernetes",
+      "tier": "tier-0",
+      "owner_team": "payments-team"
+    },
+    {
+      "resource_id": "order-events-sqs",
+      "resource_type": "SQSQueue",
+      "service_domain": "rds",
+      "tier": "tier-1",
+      "owner_team": "orders-team"
+    },
+    {
+      "resource_id": "checkout-web",
+      "resource_type": "K8sDeployment",
+      "service_domain": "kubernetes",
+      "tier": "tier-0",
+      "owner_team": "storefront-team"
+    },
+    {
+      "resource_id": "prod-alb-ingress",
+      "resource_type": "ApplicationLoadBalancer",
+      "service_domain": "vpc",
+      "tier": "tier-0",
+      "owner_team": "cloud-networking"
+    },
+    {
+      "resource_id": "catalog-db",
+      "resource_type": "AuroraPostgreSQL",
+      "service_domain": "rds",
+      "tier": "tier-2",
+      "owner_team": "catalog-team"
+    },
+    {
+      "resource_id": "catalog-api",
+      "resource_type": "K8sDeployment",
+      "service_domain": "kubernetes",
+      "tier": "tier-2",
+      "owner_team": "catalog-team"
+    }
+  ],
+  "edges": [
+    {
+      "provider": "orders-db-aurora",
+      "consumer": "orders-api",
+      "relation": "SUPPORTS"
+    },
+    {
+      "provider": "orders-db-aurora",
+      "consumer": "payment-ingress",
+      "relation": "SUPPORTS"
+    },
+    {
+      "provider": "vpc-nat-gw-prod",
+      "consumer": "payment-ingress",
+      "relation": "ROUTES_EGRESS_FOR"
+    },
+    {
+      "provider": "orders-api",
+      "consumer": "order-events-sqs",
+      "relation": "PUBLISHES_TO"
+    },
+    {
+      "provider": "orders-api",
+      "consumer": "checkout-web",
+      "relation": "SUPPORTS"
+    },
+    {
+      "provider": "payment-ingress",
+      "consumer": "checkout-web",
+      "relation": "SUPPORTS"
+    },
+    {
+      "provider": "checkout-web",
+      "consumer": "prod-alb-ingress",
+      "relation": "EXPOSED_BY"
+    },
+    {
+      "provider": "catalog-db",
+      "consumer": "catalog-api",
+      "relation": "SUPPORTS"
+    }
+  ]
+}
+

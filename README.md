@@ -13,18 +13,19 @@ The complete 28-day roadmap and learning contract is documented in [FOUR_WEEK_PL
 
 ---
 
-## 🚀 Current Status: Day 5
+## 🚀 Current Status: Day 6
 
 We work through the program **day by day**. Each day has its own dedicated documentation guide, hands-on coding exercises, and automated test suite:
 
-- **Active Guide:** [Day 05 — Advanced RAG Architecture: Hybrid Search & Reranking](file:///Users/hadi/PycharmProjects/sentinelops/docs/DAY05_ADVANCED_RAG_HYBRID_AND_RERANKING.md)
-  - Focus: Sparse BM25 (`rank-bm25`) + Dense Qdrant vector search, Reciprocal Rank Fusion (RRF), query expansion, and Stage-2 Cross-Encoder reranking.
-  - Video & Reading: James Briggs (Hybrid Search & RRF), Nils Reimers (Bi-Encoders vs Cross-Encoders), Qdrant (Hybrid Sparse & Dense Search).
+- **Active Guide:** [Day 06 — Graph RAG & Knowledge Graphs](file:///Users/hadi/PycharmProjects/sentinelops/docs/DAY06_GRAPH_RAG_AND_KNOWLEDGE_GRAPHS.md)
+  - Focus: Directed infrastructure topology in NetworkX, blast radius hop-depth traversal, multi-alert common root-cause correlation, and Graph + Two-Stage RAG fusion.
+  - Video & Reading: Microsoft Research (GraphRAG), Neo4j (Knowledge Graphs + LLMs), NetworkX Traversal & Shortest Paths Docs.
 - **Completed:** 
   - [Day 01 — Transformer Architecture & LLM Internals](file:///Users/hadi/PycharmProjects/sentinelops/docs/DAY01_TRANSFORMER_ARCHITECTURE_AND_LLM_INTERNALS.md)
   - [Day 02 — Advanced Prompting & Structured Outputs](file:///Users/hadi/PycharmProjects/sentinelops/docs/DAY02_ADVANCED_PROMPTING_AND_STRUCTURED_OUTPUTS.md)
   - [Day 03 — Function Calling & Advanced Tool Use](file:///Users/hadi/PycharmProjects/sentinelops/docs/DAY03_FUNCTION_CALLING_AND_TOOL_USE.md)
   - [Day 04 — Embeddings & Vector Databases](file:///Users/hadi/PycharmProjects/sentinelops/docs/DAY04_EMBEDDINGS_AND_VECTOR_DATABASES.md)
+  - [Day 05 — Advanced RAG Architecture: Hybrid Search & Reranking](file:///Users/hadi/PycharmProjects/sentinelops/docs/DAY05_ADVANCED_RAG_HYBRID_AND_RERANKING.md)
 - **Core Architecture:** [docs/architecture.md](file:///Users/hadi/PycharmProjects/sentinelops/docs/architecture.md)
 - **Security & Threat Model:** [docs/threat-model.md](file:///Users/hadi/PycharmProjects/sentinelops/docs/threat-model.md)
 - **Architecture Decisions:** [ADR 0001: LangGraph Selection](file:///Users/hadi/PycharmProjects/sentinelops/docs/adr/0001_agent_orchestration_framework.md)
