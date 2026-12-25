@@ -41,10 +41,14 @@ class GraphRAGRetriever:
         service_filter: Optional[str] = None,
     ) -> GraphRAGContext:
         """Correlate alerting resources in the graph, then retrieve topology-grounded runbooks."""
-        # 1. Correlate common upstream root causes across all alerting nodes
-        suspected_roots = self.knowledge_graph.find_common_root_causes(alerting_resources)
+        # 1. Correlate common upstream root causes only when multiple resources alert simultaneously
+        suspected_roots = (
+            self.knowledge_graph.find_common_root_causes(alerting_resources)
+            if len(alerting_resources) > 1
+            else list(alerting_resources)
+        )
 
-        # Pick the primary resource for blast radius (top common root if found, else first alert)
+        # Pick the primary resource for blast radius (correlated shared root for multi-alert, else the alerting node)
         primary_target = (
             suspected_roots[0]
             if suspected_roots

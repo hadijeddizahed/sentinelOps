@@ -1,0 +1,145 @@
+[
+  {
+    "case_id": "EVAL-001",
+    "split": "dev",
+    "category": "exact_error_code",
+    "query": "PostgreSQL error 53300 remaining connection slots reserved on primary",
+    "alerting_resources": ["orders-db-aurora"],
+    "expected_runbook_id": "RB-DB-001",
+    "expected_section": "Trigger Conditions",
+    "relevance_grades": {
+      "RB-DB-001:Trigger Conditions": 2,
+      "RB-DB-001:Automated Diagnostic Steps": 1,
+      "RB-DB-001:Remediation Policy": 1
+    },
+    "expected_abstain": false
+  },
+  {
+    "case_id": "EVAL-002",
+    "split": "dev",
+    "category": "remediation_policy",
+    "query": "What is the remediation policy and failover approval procedure for Aurora RDS connection saturation?",
+    "alerting_resources": ["orders-db-aurora"],
+    "expected_runbook_id": "RB-DB-001",
+    "expected_section": "Remediation Policy",
+    "relevance_grades": {
+      "RB-DB-001:Remediation Policy": 2,
+      "RB-DB-001:Automated Diagnostic Steps": 1,
+      "RB-DB-001:Trigger Conditions": 1
+    },
+    "expected_abstain": false
+  },
+  {
+    "case_id": "EVAL-003",
+    "split": "dev",
+    "category": "exact_error_code",
+    "query": "Kubernetes pod terminated with exit_code 137 OOMKilled in production",
+    "alerting_resources": ["payment-ingress"],
+    "expected_runbook_id": "RB-K8S-002",
+    "expected_section": "Trigger Conditions",
+    "relevance_grades": {
+      "RB-K8S-002:Trigger Conditions": 2,
+      "RB-K8S-002:Automated Diagnostic Steps": 1,
+      "RB-K8S-002:Remediation Policy": 1
+    },
+    "expected_abstain": false
+  },
+  {
+    "case_id": "EVAL-004",
+    "split": "held_out",
+    "category": "remediation_policy",
+    "query": "What is the remediation policy for CrashLoopBackOff container memory limit exhaustion?",
+    "alerting_resources": ["payment-ingress"],
+    "expected_runbook_id": "RB-K8S-002",
+    "expected_section": "Remediation Policy",
+    "relevance_grades": {
+      "RB-K8S-002:Remediation Policy": 2,
+      "RB-K8S-002:Trigger Conditions": 1,
+      "RB-K8S-002:Automated Diagnostic Steps": 1
+    },
+    "expected_abstain": false
+  },
+  {
+    "case_id": "EVAL-005",
+    "split": "dev",
+    "category": "exact_error_code",
+    "query": "AWS NAT Gateway ErrorPortAllocation and PacketsDropCount spiking for outbound calls",
+    "alerting_resources": ["vpc-nat-gw-prod"],
+    "expected_runbook_id": "RB-VPC-003",
+    "expected_section": "Trigger Conditions",
+    "relevance_grades": {
+      "RB-VPC-003:Trigger Conditions": 2,
+      "RB-VPC-003:Automated Diagnostic Steps": 1,
+      "RB-VPC-003:Remediation Policy": 1
+    },
+    "expected_abstain": false
+  },
+  {
+    "case_id": "EVAL-006",
+    "split": "held_out",
+    "category": "remediation_policy",
+    "query": "How do we remediate SNAT port exhaustion on the VPC NAT Gateway using Elastic IP?",
+    "alerting_resources": ["vpc-nat-gw-prod"],
+    "expected_runbook_id": "RB-VPC-003",
+    "expected_section": "Remediation Policy",
+    "relevance_grades": {
+      "RB-VPC-003:Remediation Policy": 2,
+      "RB-VPC-003:Automated Diagnostic Steps": 1,
+      "RB-VPC-003:Trigger Conditions": 1
+    },
+    "expected_abstain": false
+  },
+  {
+    "case_id": "EVAL-007",
+    "split": "held_out",
+    "category": "graph_rag_correlation",
+    "query": "High latency and 504 timeouts across checkout microservices",
+    "alerting_resources": ["orders-api", "payment-ingress"],
+    "expected_runbook_id": "RB-DB-001",
+    "expected_section": "Blast Radius",
+    "relevance_grades": {
+      "RB-DB-001:Blast Radius": 2,
+      "RB-DB-001:Trigger Conditions": 1,
+      "RB-DB-001:Automated Diagnostic Steps": 1,
+      "RB-DB-001:Remediation Policy": 1
+    },
+    "expected_abstain": false
+  },
+  {
+    "case_id": "EVAL-008",
+    "split": "held_out",
+    "category": "diagnostic_steps",
+    "query": "Which diagnostic steps check pg_stat_activity and pg_locks on Aurora PostgreSQL?",
+    "alerting_resources": ["orders-db-aurora"],
+    "expected_runbook_id": "RB-DB-001",
+    "expected_section": "Automated Diagnostic Steps",
+    "relevance_grades": {
+      "RB-DB-001:Automated Diagnostic Steps": 2,
+      "RB-DB-001:Trigger Conditions": 1,
+      "RB-DB-001:Remediation Policy": 1
+    },
+    "expected_abstain": false
+  },
+  {
+    "case_id": "EVAL-009",
+    "split": "dev",
+    "category": "out_of_scope_abstention",
+    "query": "How do we recover a split-brain MongoDB Atlas sharded cluster?",
+    "alerting_resources": [],
+    "expected_runbook_id": null,
+    "expected_section": null,
+    "relevance_grades": {},
+    "expected_abstain": true
+  },
+  {
+    "case_id": "EVAL-010",
+    "split": "held_out",
+    "category": "out_of_scope_abstention",
+    "query": "Procedure for rebalancing Apache Kafka consumer group partition lag",
+    "alerting_resources": [],
+    "expected_runbook_id": null,
+    "expected_section": null,
+    "relevance_grades": {},
+    "expected_abstain": true
+  }
+]
